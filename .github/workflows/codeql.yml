@@ -21,7 +21,10 @@ concurrency:
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
-    runs-on: [self-hosted, Linux, X64]
+    # GitHub-hosted on purpose: this repo is public, so a pull request from a
+    # fork must never run on our self-hosted runners. Hosted minutes are free
+    # for public repos.
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
       fail-fast: false
